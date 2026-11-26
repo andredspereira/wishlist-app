@@ -134,7 +134,7 @@ class FakeGH:
     def get(self, url, params=None, timeout=None):
         if url.endswith("/branches/data"):
             return FakeResp(200 if "data" in self.branches else 404)
-        if url.endswith("/repos/u/r/"):
+        if url.endswith("/repos/u/r"):  # like the real API: a trailing slash would 404
             return FakeResp(200, {"default_branch": "main"})
         if "/git/ref/heads/" in url:
             return FakeResp(200, {"object": {"sha": "abc"}})

@@ -59,7 +59,8 @@ class GitHubStorage:
 
     # --- helpers
     def _url(self, p: str) -> str:
-        return f"{self.API}/repos/{self.repo}/{p}"
+        # No trailing slash: GitHub answers 404 to ".../repos/owner/name/".
+        return f"{self.API}/repos/{self.repo}/{p}" if p else f"{self.API}/repos/{self.repo}"
 
     def _ensure_branch(self) -> None:
         if self._branch_checked:
